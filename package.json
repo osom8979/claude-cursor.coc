@@ -1,0 +1,93 @@
+{
+  "name": "coc-claude",
+  "version": "0.1.0",
+  "description": "Claude Code integration for coc.nvim",
+  "main": "lib/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "watch": "tsc -w -p tsconfig.json",
+    "prepare": "npm run build"
+  },
+  "keywords": [
+    "coc.nvim",
+    "claude",
+    "ai",
+    "anthropic"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/user/coc-claude.git"
+  },
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "coc": "^0.0.80"
+  },
+  "activationEvents": [
+    "*"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "claude.ask",
+        "title": "Claude: Ask about selected code"
+      },
+      {
+        "command": "claude.explain",
+        "title": "Claude: Explain selected code"
+      },
+      {
+        "command": "claude.refactor",
+        "title": "Claude: Refactor selected code"
+      },
+      {
+        "command": "claude.fix",
+        "title": "Claude: Fix errors in selected code"
+      },
+      {
+        "command": "claude.chat",
+        "title": "Claude: Open chat"
+      },
+      {
+        "command": "claude.review",
+        "title": "Claude: Review selected code"
+      }
+    ],
+    "configuration": {
+      "type": "object",
+      "title": "coc-claude configuration",
+      "properties": {
+        "claude.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable coc-claude"
+        },
+        "claude.cliPath": {
+          "type": "string",
+          "default": "claude",
+          "description": "Path to claude CLI executable"
+        },
+        "claude.model": {
+          "type": "string",
+          "default": "",
+          "description": "Model to use (e.g., 'sonnet', 'opus'). Leave empty for default."
+        },
+        "claude.timeout": {
+          "type": "number",
+          "default": 120000,
+          "description": "Timeout for Claude CLI calls in milliseconds"
+        },
+        "claude.systemPrompt": {
+          "type": "string",
+          "default": "",
+          "description": "Custom system prompt to prepend to all requests"
+        }
+      }
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "coc.nvim": "^0.0.83",
+    "typescript": "^5.0.0"
+  }
+}
